@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS Farm House Login</title>
+    <style>
+        :root {
+            --deep-green: #1f5a2d;
+            --fresh-green: #76c043;
+            --soft-beige: #f3efd9;
+            --field-yellow: #f8d86d;
+            --dark-gray: #2f3b2f;
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top left, rgba(255,255,255,0.8), transparent 30%),
+                        linear-gradient(180deg, #b8e4a2 0%, #d7ebae 35%, #fff6d5 100%);
+            color: var(--dark-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .page-shell {
+            width: 100%;
+            max-width: 1050px;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .hero-panel {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.6));
+            border: 2px solid rgba(31,90,45,0.18);
+            border-radius: 28px;
+            padding: 40px 36px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(37, 68, 35, 0.12);
+        }
+
+        .hero-panel::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle at 70% 30%, rgba(118,192,67,0.55), transparent 52%),
+                        radial-gradient(circle at 45% 45%, rgba(255,216,84,0.4), transparent 40%);
+            border-radius: 50%;
+        }
+
+        .hero-panel::after {
+            content: '🌾';
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 5rem;
+            opacity: 0.15;
+        }
+
+        .hero-panel h1 {
+            margin: 0;
+            font-size: 3rem;
+            line-height: 1.05;
+            color: var(--deep-green);
+        }
+
+        .hero-panel p {
+            margin: 22px 0 0;
+            line-height: 1.75;
+            color: #485843;
+            font-size: 1.05rem;
+            max-width: 520px;
+        }
+
+        .hero-image {
+            display: grid;
+            place-items: center;
+            margin-top: 28px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 24px;
+            border: 1px solid rgba(31,90,45,0.16);
+            box-shadow: 0 20px 40px rgba(31,90,45,0.12);
+        }
+
+        .login-card {
+            background: rgba(255,255,255,0.96);
+            border: 1px solid rgba(31,90,45,0.14);
+            border-radius: 28px;
+            padding: 38px 36px;
+            box-shadow: 0 35px 70px rgba(15,23,42,0.12);
+        }
+
+        .login-card h2 {
+            margin: 0 0 16px;
+            font-size: 2rem;
+            color: var(--deep-green);
+        }
+
+        .login-card p {
+            margin: 0 0 28px;
+            color: #5a6d56;
+            line-height: 1.7;
+        }
+
+        .field-group { margin-bottom: 20px; }
+        .field-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #385438;
+        }
+
+        .field-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #c8d7c2;
+            border-radius: 14px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field-group input:focus {
+            outline: none;
+            border-color: var(--fresh-green);
+            box-shadow: 0 0 0 4px rgba(118,192,67,0.15);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px 18px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--fresh-green), #4c8d32);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(76,141,50,0.22);
+        }
+
+        .error {
+            margin-bottom: 18px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: #ffe3d5;
+            color: #9b2c2c;
+            border: 1px solid #f5c2c0;
+        }
+
+        .hint {
+            margin-top: 22px;
+            color: #5a6659;
+            font-size: 0.95rem;
+        }
+
+        .hint strong { color: var(--deep-green); }
+
+        @media (max-width: 920px) {
+            .page-shell {
+                grid-template-columns: 1fr;
+            }
+            .hero-panel {
+                padding: 32px 28px;
+            }
+        }
+
+        @media (max-width: 620px) {
+            body { padding: 16px; }
+            .hero-panel h1 { font-size: 2.3rem; }
+            .login-card { padding: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <section class="hero-panel">
+            <h1>RS Farm House</h1>
+            <p>Welcome back to your farm billing dashboard. Login to manage customers, add items, record payments, and keep all farm transactions neat and easy.</p>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1505842465776-3f24e34ea8e1?auto=format&fit=crop&w=900&q=80" alt="Paddy field landscape">
+            </div>
+        </section>
+
+        <section class="login-card">
+            <h2>Farm Login</h2>
+            <p>Secure access for RS Farm House staff. Please sign in with your username and password.</p>
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+            <form method="post" action="{{ url_for('login') }}">
+                <div class="field-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autofocus>
+                </div>
+
+                <div class="field-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <button class="btn-submit" type="submit">Login</button>
+            </form>
+            <p class="hint">Default credentials: <strong>rsfarmhouse </strong></p>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Chemical Shop Billing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .error-container {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .datetime-display {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .error-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+
+        .error-message {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .home-link {
+            display: block;
+            margin-top: 20px;
+            color: #667eea;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .home-link:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="datetime-display">📅 {{ now.strftime('%B %d, %Y | %H:%M:%S') }}</div>
+        <div class="error-icon">⚠️</div>
+        <h1>Oops! An Error Occurred</h1>
+        <p class="error-message">
+            {% if error %}
+                {{ error }}
+            {% else %}
+                Something went wrong on our end. Please try again later.
+            {% endif %}
+        </p>
+        <a href="{{ url_for('index') }}" class="btn">🏠 Return to Home</a>
+        <a href="javascript:history.back()" class="home-link">⬅️ Go Back</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Payment - Chemical Shop Billing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .datetime-display {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #666;
+            font-weight: bold;
+        }
+
+        header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .alert-error {
+            background: #ffebee;
+            color: #c62828;
+            border: 2px solid #c62828;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+        }
+
+        .customer-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-label {
+            color: #666;
+            font-weight: bold;
+        }
+
+        .summary-value {
+            color: #333;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+
+        .form-title {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 1em;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .calculation-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 4px solid #2196F3;
+            font-size: 0.9em;
+            color: #1565c0;
+        }
+
+        .balance-display {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+        }
+
+        .balance-display h3 {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .balance-amount {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .balance-amount.positive {
+            color: #2e7d32;
+        }
+
+        .balance-amount.negative {
+            color: #c62828;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button[type="submit"],
+        .btn {
+            padding: 14px 30px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-cancel:hover {
+            background: #d0d0d0;
+        }
+
+        .items-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .items-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-total {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            button[type="submit"],
+            .btn {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .balance-amount {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="datetime-display">📅 {{ now.strftime('%B %d, %Y | %H:%M:%S') }}</div>
+            <h1>✏️ Edit Payment</h1>
+            <p>Update payment information for customer</p>
+        </header>
+
+        <div class="form-container">
+            {% if error %}
+                <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+
+            {% if customer %}
+                <!-- Customer Summary -->
+                <div class="customer-summary">
+                    <h2 style="color: #333; margin-bottom: 15px; font-size: 1.2em;">👤 {{ customer.name }}</h2>
+                    <div class="summary-item">
+                        <span class="summary-label">Total Amount:</span>
+                        <span class="summary-value">${{ "%.2f"|format(customer.total|default(0)) }}</span>
+                    </div>
+                    {% if customer.token_number %}
+                        <div class="summary-item">
+                            <span class="summary-label">Token Number:</span>
+                            <span class="summary-value">{{ customer.token_number }}</span>
+                        </div>
+                    {% endif %}
+                    <div class="summary-item">
+                        <span class="summary-label">Items Count:</span>
+                        <span class="summary-value">{{ customer['items']|length }}</span>
+                    </div>
+                </div>
+
+                <!-- Items List -->
+                {% if customer['items'] %}
+                    <div class="items-section">
+                        <h3>📦 Items in Bill</h3>
+                        <div class="items-list">
+                            {% for item in customer['items'] %}
+                                <div class="item">
+                                    <div class="item-info">
+                                        <strong>{{ item.name }}</strong> 
+                                        <small>({{ "%.2f"|format(item.quantity|default(0)) }}x @ ${{ "%.2f"|format(item.price|default(0)) }})</small>
+                                        <br>
+                                        <small>Sold At: {{ (item.sold_at or item.added_at).strftime('%Y-%m-%d %H:%M:%S') if (item.sold_at or item.added_at) else 'N/A' }}</small>
+                                    </div>
+                                    <span class="item-total">${{ "%.2f"|format(item.total|default(0)) }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Edit Payment Form -->
+                <form method="POST">
+                    <h2 class="form-title">💰 Add Partial Payment (Installment)</h2>
+
+                    <!-- Verification Section -->
+                    <div class="items-section" style="background: #fff3e0; border-left-color: #f57c00; margin-bottom: 25px;">
+                        <h3 style="color: #f57c00;">🔐 Verification Required</h3>
+                        <p style="color: #666; margin-bottom: 15px; font-size: 0.95em;">Confirm customer details before adding payment</p>
+                        
+                        <div class="form-group">
+                            <label for="verify_name">Customer Name (Verify) *</label>
+                            <input type="text" id="verify_name" name="verify_name" 
+                                   placeholder="Enter customer name exactly" required
+                                   style="padding: 12px; border: 2px solid #f57c00; border-radius: 5px; font-size: 1em; width: 100%; font-family: inherit;">
+                            <div class="calculation-info" style="border-left-color: #f57c00; background: #fff3e0; color: #e65100;">
+                                ✓ Registered Name: <strong>{{ customer.name }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="verify_token">Token Number (Verify) *</label>
+                            <input type="text" id="verify_token" name="verify_token" 
+                                   placeholder="Enter token number exactly" required
+                                   style="padding: 12px; border: 2px solid #f57c00; border-radius: 5px; font-size: 1em; width: 100%; font-family: inherit;">
+                            <div class="calculation-info" style="border-left-color: #f57c00; background: #fff3e0; color: #e65100;">
+                                ✓ Registered Token: <strong>{{ customer.token_number if customer.token_number else 'N/A' }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="new_payment_amount">Payment Amount ($) *</label>
+                        <input type="number" id="new_payment_amount" name="new_payment_amount" 
+                               placeholder="0.00" step="0.01" 
+                               value="0" required>
+                        <div class="calculation-info">
+                            💡 Enter the amount to pay now. You can add multiple payments over time.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payment_date">Payment Date *</label>
+                        <input type="date" id="payment_date" name="payment_date" 
+                               value="{{ now.strftime('%Y-%m-%d') }}" required>
+                        <div class="calculation-info">
+                            📅 Select the date when this payment was made.
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="payment_notes">Notes (Optional)</label>
+                        <input type="text" id="payment_notes" name="payment_notes" 
+                               placeholder="e.g., Partial payment, Quarterly installment..." style="padding: 12px; border: 2px solid #e0e0e0; border-radius: 5px; font-size: 1em; width: 100%; font-family: inherit;">
+                        <div class="calculation-info">
+                            📝 Add notes about this payment (optional).
+                        </div>
+                    </div>
+
+                    <!-- Payment History Section -->
+                    {% if customer.payment_history and customer.payment_history|length > 0 %}
+                        <div class="items-section" style="background: #c8e6c9; border-left-color: #2e7d32;">
+                            <h3 style="color: #2e7d32;">✅ Payment History</h3>
+                            <div class="items-list">
+                                {% set running_total = 0 %}
+                                {% for payment in customer.payment_history %}
+                                    {% set running_total = running_total + payment.amount %}
+                                    <div class="item" style="border: 1px solid #2e7d32; background: #ffffff;">
+                                        <div class="item-info">
+                                            <strong>${{ "%.2f"|format(payment.amount) }}</strong> 
+                                            <small>on {{ payment.date.strftime('%Y-%m-%d') if payment.date else 'N/A' }}</small>
+                                            {% if payment.notes %}
+                                                <br><small style="color: #666;">{{ payment.notes }}</small>
+                                            {% endif %}
+                                        </div>
+                                        <span class="item-total" style="color: #2e7d32;">✓</span>
+                                    </div>
+                                {% endfor %}
+                                <div style="background: #fff9c4; padding: 12px; border-radius: 5px; margin-top: 10px; text-align: center; border: 1px solid #f9a825;">
+                                    <strong>Total Paid: ${{ "%.2f"|format(running_total) }}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="items-section" style="background: #ffebee; border-left-color: #c62828;">
+                            <h3 style="color: #c62828;">❌ No Payments Yet</h3>
+                            <p style="color: #666;">Start by adding the first partial payment below.</p>
+                        </div>
+                    {% endif %}
+
+                    <!-- Balance Display -->
+                    <div class="balance-display">
+                        <h3>Balance Due</h3>
+                        <div class="balance-amount">
+                            ${{ "%.2f"|format(customer.balance|default(0)) }}
+                        </div>
+                    </div>
+
+                    <!-- Calculation Details -->
+                    <div class="calculation-info" style="margin-bottom: 25px; border-left-color: #4caf50;">
+                        📐 <strong>Calculation:</strong> Balance = Total Amount - Total Paid<br>
+                        Balance = ${{ "%.2f"|format(customer.total|default(0)) }} - ${{ "%.2f"|format(customer.balance|default(0) + (customer.total|default(0))) }}
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="buttons">
+                        <button type="submit">➕ Add Payment</button>
+                        <a href="{{ url_for('show_bill', customer_id=customer._id) }}" class="btn btn-cancel">❌ Cancel</a>
+                    </div>
+                </form>
+            {% else %}
+                <div style="text-align: center; color: #999; padding: 40px;">
+                    <p>Customer not found!</p>
+                    <a href="{{ url_for('show_all_bills') }}" class="btn" style="display: inline-block; margin-top: 20px;">⬅️ Back to Bills</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function updateBalance() {
+            const totalAmount = {{ customer.total|default(0) }};
+            const paidInput = document.getElementById('paid_amount');
+            const balanceDisplay = document.getElementById('balanceDisplay');
+            
+            try {
+                const paid = parseFloat(paidInput.value) || 0;
+                const balance = totalAmount - paid;
+                
+                // Update display
+                balanceDisplay.textContent = '$' + balance.toFixed(2);
+                
+                // Update color based on balance
+                balanceDisplay.classList.remove('positive', 'negative');
+                if (balance > 0) {
+                    balanceDisplay.classList.add('positive');
+                } else if (balance < 0) {
+                    balanceDisplay.classList.add('negative');
+                }
+            } catch (e) {
+                console.log('Invalid input');
+            }
+        }
+
+        // Initial update
+        updateBalance();
+    </script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Customer - Chemical Shop Billing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .datetime-display {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #666;
+            font-weight: bold;
+        }
+
+        header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .search-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-form input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-form input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-form button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .search-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .results-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .results-title {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+
+        .no-results {
+            text-align: center;
+            color: #999;
+            padding: 40px 20px;
+            font-size: 1.1em;
+        }
+
+        .customer-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .customer-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .customer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .customer-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .customer-token {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .customer-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .detail {
+            text-align: center;
+        }
+
+        .detail-label {
+            color: #999;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .detail-value.balance {
+            color: #2e7d32;
+        }
+
+        .detail-value.balance.negative {
+            color: #c62828;
+        }
+
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        .items-table thead {
+            background: #667eea;
+            color: white;
+        }
+
+        .items-table th,
+        .items-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .items-table tbody tr:hover {
+            background: #f0f0f0;
+        }
+
+        .items-table th {
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .btn-view {
+            background: #4caf50;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-edit {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #0b7dda;
+            transform: translateY(-2px);
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+
+        .btn-back {
+            background: #667eea;
+            color: white;
+            margin-top: 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-back:hover {
+            background: #764ba2;
+        }
+
+        .empty-message {
+            background: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            border: 2px solid #ffc107;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .customer-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .customer-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .items-table {
+                font-size: 0.85em;
+            }
+
+            .items-table th,
+            .items-table td {
+                padding: 8px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="datetime-display">📅 {{ now.strftime('%B %d, %Y | %H:%M:%S') }}</div>
+            <h1>🔍 Search Customer</h1>
+            <p>Find customers by name, token number, or phone number</p>
+        </header>
+
+        <div class="search-box">
+            <form method="POST" class="search-form">
+                <input type="text" name="search_query" placeholder="Enter customer name, token number, or phone number..." 
+                       value="{{ search_query }}" required>
+                <button type="submit">🔍 Search</button>
+                <a href="{{ url_for('index') }}" class="btn btn-back">⬅️ Back</a>
+            </form>
+        </div>
+
+        <div class="results-section">
+            {% if search_query %}
+                {% if customers %}
+                    <h2 class="results-title">📋 Search Results ({{ customers|length }} found)</h2>
+
+                    {% for customer in customers %}
+                        <div class="customer-card">
+                            <div class="customer-header">
+                                <span class="customer-name">{{ customer.name }}</span>
+                                {% if customer.token_number %}
+                                    <span class="customer-token">Token: {{ customer.token_number }}</span>
+                                {% endif %}
+                                {% if customer.phone_number %}
+                                    <span class="customer-token">Phone: {{ customer.phone_number }}</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="customer-details">
+                                <div class="detail">
+                                    <div class="detail-label">Total Amount</div>
+                                    <div class="detail-value">${{ "%.2f"|format(customer.total|default(0)) }}</div>
+                                </div>
+                                <div class="detail">
+                                    <div class="detail-label">Paid</div>
+                                    <div class="detail-value">
+                                        {%- if customer.payment_history and customer.payment_history|length > 0 -%}
+                                            {%- set total_paid = customer.payment_history | map(attribute='amount') | sum -%}
+                                            ${{ "%.2f"|format(total_paid) }}
+                                        {%- else -%}
+                                            $0.00
+                                        {%- endif -%}
+                                    </div>
+                                </div>
+                                <div class="detail">
+                                    <div class="detail-label">Balance</div>
+                                    <div class="detail-value {% if customer.balance|default(0) < 0 %}balance negative{% else %}balance{% endif %}">
+                                        ${{ "%.2f"|format(customer.balance|default(0)) }}
+                                    </div>
+                                </div>
+                                <div class="detail">
+                                    <div class="detail-label">Items</div>
+                                    <div class="detail-value">{{ customer['items']|length }}</div>
+                                </div>
+                            </div>
+
+                            {% if customer['items'] %}
+                                <table class="items-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Item Name</th>
+                                            <th>Price</th>
+                                            <th>Quantity</th>
+                                            <th>Total</th>
+                                            <th>Sold At</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for item in customer['items'] %}
+                                            <tr>
+                                                <td>{{ item.name }}</td>
+                                                <td>${{ "%.2f"|format(item.price|default(0)) }}</td>
+                                                <td>{{ "%.2f"|format(item.quantity|default(0)) }}</td>
+                                                <td>${{ "%.2f"|format(item.total|default(0)) }}</td>
+                                                <td>{{ (item.sold_at or item.added_at).strftime('%Y-%m-%d %H:%M:%S') if (item.sold_at or item.added_at) else 'N/A' }}</td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            {% endif %}
+
+                            <div class="action-buttons">
+                                <a href="{{ url_for('show_bill', customer_id=customer._id) }}" class="btn btn-view">👁️ View Bill</a>
+                                <a href="{{ url_for('edit_customer', customer_id=customer._id) }}" class="btn btn-edit">✏️ Edit Payment</a>
+                                <form method="POST" action="{{ url_for('delete_customer', customer_id=customer._id) }}" 
+                                      style="display: inline; width: 100%;" onsubmit="return confirm('Are you sure you want to delete this customer?');">
+                                    <button type="submit" class="btn btn-delete" style="width: 100%;">🗑️ Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-message">
+                        <strong>No customers found!</strong> Try searching with a different name, token number, or phone number.
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="no-results">
+                    🔎 Enter a customer name or token number to search
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

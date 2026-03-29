@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS Farm House Billing System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .datetime-display {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #666;
+            font-weight: bold;
+        }
+
+        header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        nav {
+            background: white;
+            padding: 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        nav a {
+            display: block;
+            padding: 20px;
+            text-decoration: none;
+            color: white;
+            background: #667eea;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        nav a:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        nav li:last-child a {
+            border-right: none;
+        }
+
+        .hero {
+            background: white;
+            padding: 60px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .hero p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .feature-box p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: #666;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .quick-link {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .quick-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .quick-link.add {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .quick-link.search {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .quick-link.bills {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .quick-link.payments {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .quick-link h3 {
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .quick-link p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .calculator-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin: 40px 0;
+            border-top: 4px solid #667eea;
+        }
+
+        .calculator-section h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .calc-items-container {
+            margin-bottom: 30px;
+        }
+
+        .calc-item-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: flex-end;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .calc-input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calc-input-group label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .calc-input-group input {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .calc-input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .calc-display-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .calc-display-group label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .calc-display {
+            padding: 10px;
+            background: white;
+            border: 2px solid #4caf50;
+            border-radius: 5px;
+            text-align: center;
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+
+        .btn-calc-remove {
+            padding: 10px 15px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-calc-remove:hover {
+            background: #ff5252;
+        }
+
+        .btn-add-calc-item {
+            padding: 12px 25px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .btn-add-calc-item:hover {
+            background: #45a049;
+        }
+
+        .calc-summary {
+            background: #e8f5e9;
+            border-left: 4px solid #2e7d32;
+            padding: 25px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .calc-summary-item {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            border: 2px solid #4caf50;
+        }
+
+        .calc-summary-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .calc-summary-value {
+            font-size: 1.8em;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .calc-item-row {
+                grid-template-columns: 1fr;
+            }
+
+            .calc-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="datetime-display">📅 {{ now.strftime('%B %d, %Y | %H:%M:%S') }}</div>
+            <h1>🏭 RS Farm House Billing System</h1>
+            <p>Manage customers, items, and generate bills easily</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('complete_billing') }}">Add Customer</a></li>
+                <li><a href="{{ url_for('add_items') }}">➕ Add Items</a></li>
+                <li><a href="{{ url_for('payments') }}">💰 Payments</a></li>
+                <li><a href="{{ url_for('search_customer') }}">Search</a></li>
+                <li><a href="{{ url_for('show_all_bills') }}">All Bills</a></li>                <li><a href="{{ url_for('logout') }}">Logout</a></li>            </ul>
+        </nav>
+
+        <div class="hero">
+            <h2>Welcome to Your Billing System</h2>
+            <p>Efficiently manage customer records, track items, and generate professional bills for your chemical shop. 
+            All data is stored securely in MongoDB.</p>
+
+            <div class="features">
+                <div class="feature-box">
+                    <h3>👥 Customer Management</h3>
+                    <p>Add and manage customers with unique token numbers. Automatically merge items for repeat customers.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>� Item Tracking</h3>
+                    <p>Track items with name, price, and quantity. Auto-calculate totals and balance amounts.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>� Bill Generation</h3>
+                    <p>Generate and view professional bills with complete item details and payment information.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>� Advanced Search</h3>
+                    <p>Easily search customers by name or token number for quick access.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>💾 Secure Storage</h3>
+                    <p>All data is securely stored in MongoDB with proper backup capabilities.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>⚡ Fast & Reliable</h3>
+                    <p>Built with Flask for speed and reliability. Real-time calculations and updates.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-links">
+            <a href="{{ url_for('add_customer') }}" class="quick-link add">
+                <h3>➕ Add Customer</h3>
+                <p>Register a new customer with basic info</p>
+            </a>
+            <a href="{{ url_for('add_items') }}" class="quick-link add" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); margin-top: 0;">
+                <h3>📦 Add Items</h3>
+                <p>Add items to an existing customer</p>
+            </a>
+            <a href="{{ url_for('payments') }}" class="quick-link payments">
+                <h3>💰 Record Payment</h3>
+                <p>Process customer payments</p>
+            </a>
+            <a href="{{ url_for('search_customer') }}" class="quick-link search">
+                <h3>🔍 Search</h3>
+                <p>Find customers by name or token</p>
+            </a>
+            <a href="{{ url_for('show_all_bills') }}" class="quick-link bills">
+                <h3>📄 All Bills</h3>
+                <p>View all customer bills</p>
+            </a>
+        </div>
+        <!-- QUICK CALCULATOR SECTION -->
+        <div class="calculator-section">
+            <h2>🧮 Quick Item Calculator</h2>
+            <p style="color: #666; margin-bottom: 20px;">Quickly calculate item totals, payments, and balances without creating a customer record.</p>
+            
+            <div class="calc-items-container" id="calcItemsContainer"></div>
+            
+            <button class="btn-add-calc-item" onclick="addCalcItem()">+ Add Item to Calculate</button>
+            
+            <div id="calcSummaryDiv"></div>
+        </div>
+        <footer>
+            <p>&copy; 2026 Chemical Shop Billing System. All rights reserved. | Powered by Flask & MongoDB</p>
+        </footer>
+    </div>
+
+    <script>
+        let calcItemCount = 0;
+
+        function addCalcItem() {
+            const container = document.getElementById('calcItemsContainer');
+            const row = document.createElement('div');
+            row.className = 'calc-item-row';
+            row.id = `calc_item_${calcItemCount}`;
+            row.innerHTML = `
+                <div class="calc-input-group">
+                    <label>Item Name</label>
+                    <input type="text" name="calc_name_${calcItemCount}" placeholder="e.g., Sulfuric Acid">
+                </div>
+                <div class="calc-input-group">
+                    <label>Price per Unit</label>
+                    <input type="number" name="calc_price_${calcItemCount}" step="0.01" placeholder="0.00" oninput="calculateCalcTotal(${calcItemCount})">
+                </div>
+                <div class="calc-input-group">
+                    <label>Quantity</label>
+                    <input type="number" name="calc_quantity_${calcItemCount}" step="0.01" placeholder="0.00" oninput="calculateCalcTotal(${calcItemCount})">
+                </div>
+                <div class="calc-input-group">
+                    <label>Payment Received</label>
+                    <input type="number" name="calc_paid_${calcItemCount}" step="0.01" placeholder="0.00" oninput="calculateCalcTotal(${calcItemCount})">
+                </div>
+                <div class="calc-display-group">
+                    <label>📊 Balance</label>
+                    <div class="calc-display" id="calc_balance_${calcItemCount}">$0.00</div>
+                </div>
+                <button type="button" class="btn-calc-remove" onclick="removeCalcItem(${calcItemCount})">🗑️</button>
+            `;
+            container.appendChild(row);
+            calcItemCount++;
+            updateCalcSummary();
+        }
+
+        function removeCalcItem(id) {
+            const row = document.getElementById(`calc_item_${id}`);
+            if (row) row.remove();
+            updateCalcSummary();
+        }
+
+        function calculateCalcTotal(itemId) {
+            const priceInput = document.querySelector(`input[name="calc_price_${itemId}"]`);
+            const quantityInput = document.querySelector(`input[name="calc_quantity_${itemId}"]`);
+            const paidInput = document.querySelector(`input[name="calc_paid_${itemId}"]`);
+            
+            const price = parseFloat(priceInput.value) || 0;
+            const quantity = parseFloat(quantityInput.value) || 0;
+            const paid = parseFloat(paidInput.value) || 0;
+            
+            const subtotal = price * quantity;
+            const balance = subtotal - paid;
+            
+            document.getElementById(`calc_balance_${itemId}`).textContent = `$${balance.toFixed(2)}`;
+            
+            updateCalcSummary();
+        }
+
+        function updateCalcSummary() {
+            let totalSubtotal = 0;
+            let totalPaid = 0;
+            let totalBalance = 0;
+            let itemCount = 0;
+            
+            // Calculate totals from all items
+            document.querySelectorAll('[id^="calc_item_"]').forEach(row => {
+                const id = row.id.replace('calc_item_', '');
+                const priceInput = document.querySelector(`input[name="calc_price_${id}"]`);
+                const quantityInput = document.querySelector(`input[name="calc_quantity_${id}"]`);
+                const paidInput = document.querySelector(`input[name="calc_paid_${id}"]`);
+                
+                if (priceInput && quantityInput && paidInput) {
+                    const price = parseFloat(priceInput.value) || 0;
+                    const quantity = parseFloat(quantityInput.value) || 0;
+                    const paid = parseFloat(paidInput.value) || 0;
+                    
+                    const subtotal = price * quantity;
+                    totalSubtotal += subtotal;
+                    totalPaid += paid;
+                    totalBalance += (subtotal - paid);
+                    itemCount++;
+                }
+            });
+            
+            const summaryDiv = document.getElementById('calcSummaryDiv');
+            
+            if (itemCount > 0) {
+                summaryDiv.innerHTML = `
+                    <div class="calc-summary">
+                        <div class="calc-summary-item">
+                            <div class="calc-summary-label">💰 Total Subtotal</div>
+                            <div class="calc-summary-value">$${totalSubtotal.toFixed(2)}</div>
+                        </div>
+                        <div class="calc-summary-item">
+                            <div class="calc-summary-label">✅ Total Paid</div>
+                            <div class="calc-summary-value">$${totalPaid.toFixed(2)}</div>
+                        </div>
+                        <div class="calc-summary-item">
+                            <div class="calc-summary-label">⚠️ Total Balance</div>
+                            <div class="calc-summary-value">$${totalBalance.toFixed(2)}</div>
+                        </div>
+                        <div class="calc-summary-item">
+                            <div class="calc-summary-label">📦 Items Count</div>
+                            <div class="calc-summary-value">${itemCount}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                summaryDiv.innerHTML = '';
+            }
+        }
+
+        // Initialize with one empty item
+        document.addEventListener('DOMContentLoaded', function() {
+            addCalcItem();
+        });
+    </script>
+</body>
+</html>
